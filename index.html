@@ -1,239 +1,189 @@
-Lovely choice! Let’s use **hot pink (`#FF66C4`)** for the buttons and accents, and **cream (`#E7DED9`)** for the background. 💕
-
-I also need to apologise: the code I gave you last time cut off again. Below is a **complete replacement** with your new colours.
-
-### What to do on your iPhone
-
-1. Open your `small-steps` repository on GitHub in Safari.
-2. Open the file called **`index.html`**. If you haven’t created it yet, tap **Add file → Create new file** and name it `index.html`.
-3. If the file already exists, tap the **pencil icon** to edit it. Select and delete everything currently in the editor.
-4. Copy **all** the code below and paste it into the editor.
-5. Tap **Commit changes**, then tap **Commit changes** again to save.
-
-```html
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#E7DED9">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <title>Small Steps</title>
-
-  <style>
-    :root {
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-      color: #372632;
-      background: #E7DED9;
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      padding: 20px 16px 60px;
-    }
-
-    main {
-      max-width: 540px;
-      margin: auto;
-    }
-
-    h1 { margin-bottom: 4px; }
-    h2 { font-size: 1.2rem; }
-
-    .subtitle, .muted {
-      color: #65545e;
-      line-height: 1.4;
-    }
-
-    .subtitle { margin-top: 0; }
-
-    .card {
-      background: #fffaf8;
-      border-radius: 20px;
-      padding: 20px;
-      margin: 16px 0;
-      box-shadow: 0 4px 18px rgba(75, 40, 60, 0.08);
-    }
-
-    .label {
-      color: #8a245f;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .step {
-      background: #ffe4f4;
-      border-radius: 12px;
-      padding: 14px;
-      line-height: 1.45;
-    }
-
-    .buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 14px;
-    }
-
-    button {
-      min-height: 44px;
-      padding: 10px 14px;
-      border: 0;
-      border-radius: 12px;
-      background: #f3e7ed;
-      color: #372632;
-      font: inherit;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    button.primary {
-      background: #FF66C4;
-      color: #2c1022;
-    }
-
-    button.danger {
-      background: #fae5e8;
-      color: #812b3a;
-    }
-
-    button:focus-visible, input:focus-visible {
-      outline: 3px solid #a82376;
-      outline-offset: 2px;
-    }
-
-    summary {
-      cursor: pointer;
-      font-weight: 700;
-      padding: 5px 0;
-    }
-
-    .task-row {
-      border-top: 1px solid #eee0e6;
-      padding: 14px 0;
-    }
-
-    .task-row p { margin: 5px 0; }
-
-    label {
-      display: block;
-      font-weight: 600;
-      margin-top: 14px;
-    }
-
-    input {
-      display: block;
-      width: 100%;
-      margin-top: 6px;
-      padding: 12px;
-      border: 1px solid #cbb8c1;
-      border-radius: 10px;
-      background: white;
-      color: #372632;
-      font: inherit;
-    }
-
-    .small { font-size: 0.9rem; }
-    [hidden] { display: none !important; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small Steps</title>
+<style>
+  body {
+    background: #E7DED9;
+    color: #372632;
+    font: 17px -apple-system, sans-serif;
+    max-width: 500px;
+    margin: auto;
+    padding: 20px;
+  }
+  section, details {
+    background: #fffaf8;
+    padding: 20px;
+    margin: 16px 0;
+    border-radius: 18px;
+  }
+  button {
+    background: #FF66C4;
+    color: #301527;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px;
+    margin: 4px 4px 4px 0;
+    font: inherit;
+  }
+  .task { border-top: 1px solid #ddd; padding: 10px 0; }
+  summary { font-weight: bold; }
+</style>
 </head>
-
 <body>
-<main>
-  <h1>Small Steps 💕</h1>
-  <p class="subtitle">A little progress counts. No catching up required.</p>
+<h1>Small Steps 💕</h1>
+<p>A little progress counts. No catching up required.</p>
+<p id="warning" role="alert"></p>
 
-  <p id="storage-warning" class="muted" role="alert" hidden>
-    Your changes couldn’t be saved on this device. Please check your
-    browser settings; changes may disappear when you close the app.
-  </p>
+<section>
+  <strong>Your next small step</strong>
+  <div id="focus"></div>
+</section>
 
-  <section class="card">
-    <p class="label">Your next small step</p>
-    <div id="focus" aria-live="polite"></div>
-  </section>
-
-  <details class="card">
-    <summary>See and edit all tasks</summary>
-    <p class="muted small">
-      These are suggestions, not rules. Change them to suit your household.
-    </p>
-    <div id="task-list"></div>
-    <button type="button" id="add-button">+ Add a task</button>
-  </details>
-
-  <section class="card" id="editor" hidden>
-    <h2 id="editor-heading">Add a task</h2>
-
-    <form id="task-form">
-      <label>
-        Task name
-        <input id="name" required maxlength="100"
-               placeholder="For example: Laundry">
-      </label>
-
-      <label>
-        Small first step
-        <input id="step" required maxlength="200"
-               placeholder="For example: Put clothes in the machine">
-      </label>
-
-      <label>
-        Repeat every how many days?
-        <input id="interval" type="number" min="1" max="365"
-               value="7" required>
-      </label>
-
-      <label>
-        Next due date
-        <input id="due" type="date" required>
-      </label>
-
-      <div class="buttons">
-        <button class="primary" type="submit">Save task</button>
-        <button type="button" id="cancel-button">Cancel</button>
-      </div>
-    </form>
-  </section>
-</main>
+<details>
+  <summary>See and edit all tasks</summary>
+  <div id="list"></div>
+  <button type="button" onclick="edit()">+ Add a task</button>
+</details>
 
 <script>
-  const storageKey = "small-steps-tasks-v1";
-  const focus = document.getElementById("focus");
-  const taskList = document.getElementById("task-list");
-  const editor = document.getElementById("editor");
-  const form = document.getElementById("task-form");
-  const warning = document.getElementById("storage-warning");
-  let editingId = null;
+const key = "small-steps-short-v1";
+const focus = document.getElementById("focus");
+const list = document.getElementById("list");
 
-  function dateAfter(days) {
-    const date = new Date();
-    date.setDate(date.getDate() + days);
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
-    return `${year}-${month}-${day}`;
+function dateIn(days) {
+  const d = new Date();
+  d.setDate(d.getDate() + days);
+  return d.getFullYear() + "-" +
+    String(d.getMonth() + 1).padStart(2, "0") + "-" +
+    String(d.getDate()).padStart(2, "0");
+}
+
+function starters() {
+  return [
+    ["Laundry", "Put one load in the machine.", 3],
+    ["Bathroom 1", "Wipe the sink and taps.", 7],
+    ["Bedroom 1", "Put clothes in the basket.", 7],
+    ["Bathroom 2", "Wipe the sink and taps.", 7],
+    ["Bedroom 2", "Put away five things.", 7],
+    ["WC", "Wipe the sink and toilet seat.", 7],
+    ["Bedroom 3", "Put away five things.", 7],
+    ["Bedroom 4", "Put away five things.", 7]
+  ].map(([name, step, repeat], i) => ({
+    name, step, repeat, due: dateIn(i)
+  }));
+}
+
+let tasks;
+try {
+  const saved = localStorage.getItem(key);
+  tasks = saved === null ? starters() : JSON.parse(saved);
+  if (!Array.isArray(tasks)) throw Error();
+} catch (e) {
+  tasks = starters();
+  document.getElementById("warning").textContent =
+    "Saved tasks could not be read on this device.";
+}
+
+function save() {
+  try {
+    localStorage.setItem(key, JSON.stringify(tasks));
+  } catch (e) {
+    document.getElementById("warning").textContent =
+      "Changes could not be saved on this device.";
+  }
+  render();
+}
+
+function addText(parent, tag, value) {
+  const el = document.createElement(tag);
+  el.textContent = value;
+  parent.appendChild(el);
+}
+
+function addButton(parent, label, action) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.textContent = label;
+  b.onclick = action;
+  parent.appendChild(b);
+}
+
+function edit(task) {
+  const name = prompt("Task name:", task ? task.name : "");
+  if (name === null) return;
+  const step = prompt("Small first step:", task ? task.step : "");
+  if (step === null) return;
+  const repeat = prompt("Repeat every how many days?",
+    task ? task.repeat : "7");
+  if (repeat === null) return;
+
+  if (!name.trim() || !step.trim() ||
+      !/^\d+$/.test(repeat) || Number(repeat) < 1 ||
+      Number(repeat) > 365) {
+    alert("Please enter a name, a step and a number from 1 to 365.");
+    return;
   }
 
-  function makeId() {
-    return Date.now().toString(36) + Math.random().toString(36).slice(2);
+  if (task) {
+    task.name = name.trim();
+    task.step = step.trim();
+    task.repeat = Number(repeat);
+  } else {
+    tasks.push({
+      name: name.trim(),
+      step: step.trim(),
+      repeat: Number(repeat),
+      due: dateIn(0)
+    });
+  }
+  save();
+}
+
+function render() {
+  focus.replaceChildren();
+  list.replaceChildren();
+
+  const next = [...tasks]
+    .sort((a, b) => a.due.localeCompare(b.due))
+    .find(t => t.due <= dateIn(0));
+
+  if (next) {
+    addText(focus, "h2", next.name);
+    addText(focus, "p", next.step);
+    addButton(focus, "Done ✓", () => {
+      next.due = dateIn(next.repeat);
+      save();
+    });
+    addButton(focus, "Tomorrow", () => {
+      next.due = dateIn(1);
+      save();
+    });
+  } else {
+    addText(focus, "p", "Nothing due right now. Enjoy your break!");
   }
 
-  function starterTasks() {
-    const suggestions = [
-      ["Laundry", "Put one load in the washing machine.", 3, 0],
-      ["Bathroom 1", "Wipe the sink and taps.", 7, 0],
-      ["Bedroom 1", "Put clothes in the laundry basket.", 7, 1],
-      ["Bathroom 2", "Wipe the sink and taps.", 7, 2],
-      ["Bedroom 2", "Put away five things.", 7, 3],
-      ["Downstairs WC", "Wipe the sink and toilet seat.", 7, 4],
-      ["Bedroom 3", "Put away five things.", 7, 5],
-      ["Bedroom 4", "Put away five things.", 7, 6]
-    ];
+  tasks.forEach(task => {
+    const row = document.createElement("div");
+    row.className = "task";
+    addText(row, "p", task.name + " — next: " + task.due);
+    addButton(row, "Edit", () => edit(task));
+    addButton(row, "Delete", () => {
+      if (confirm("Delete " + task.name + "?")) {
+        tasks = tasks.filter(t => t !== task);
+        save();
+      }
+    });
+    list.appendChild(row);
+  });
+}
 
-    return suggestions.map(([name, step, interval, offset]) => ({
-      id: make
+save();
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) render();
+});
+</script>
+</body>
+</html>

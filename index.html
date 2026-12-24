@@ -114,16 +114,32 @@ function addButton(parent, label, action) {
 function edit(task) {
   const name = prompt("Task name:", task ? task.name : "");
   if (name === null) return;
+
   const step = prompt("Small first step:", task ? task.step : "");
   if (step === null) return;
-  const repeat = prompt("Repeat every how many days?",
-    task ? task.repeat : "7");
+
+  const repeat = prompt(
+    "Repeat every how many days?",
+    task ? task.repeat : "7"
+  );
   if (repeat === null) return;
 
+  const due = prompt(
+    "Next due date (YYYY-MM-DD):",
+    task ? task.due : dateIn(0)
+  );
+  if (due === null) return;
+
+  const date = new Date(due + "T00:00:00Z");
+  const validDate = /^\d{4}-\d{2}-\d{2}$/.test(due) &&
+    !isNaN(date.getTime()) &&
+    date.toISOString().slice(0, 10) === due;
+
   if (!name.trim() || !step.trim() ||
-      !/^\d+$/.test(repeat) || Number(repeat) < 1 ||
-      Number(repeat) > 365) {
-    alert("Please enter a name, a step and a number from 1 to 365.");
+      !/^\d+$/.test(repeat) ||
+      Number(repeat) < 1 || Number(repeat) > 365 ||
+      !validDate) {
+    alert("Please enter a name, a step, a repeat from 1 to 365, and a valid date in YYYY-MM-DD format.");
     return;
   }
 
@@ -131,12 +147,13 @@ function edit(task) {
     task.name = name.trim();
     task.step = step.trim();
     task.repeat = Number(repeat);
+    task.due = due;
   } else {
     tasks.push({
       name: name.trim(),
       step: step.trim(),
       repeat: Number(repeat),
-      due: dateIn(0)
+      due: due
     });
   }
   save();
